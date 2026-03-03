@@ -42,7 +42,7 @@ export const RoundMappingTimeline: React.FC<RoundMappingTimelineProps> = ({ roun
                   {/* Title Row */}
                   <div className="flex items-center justify-between mb-2">
                     <div>
-                      <h4 className="font-semibold text-gray-900">{round.title}</h4>
+                      <h4 className="font-semibold text-gray-900">{round.roundTitle}</h4>
                       <p className="text-sm text-gray-500">{round.description}</p>
                     </div>
                     {index < rounds.length - 1 && (

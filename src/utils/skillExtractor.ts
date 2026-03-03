@@ -1,6 +1,6 @@
 import type { ExtractedSkills, SkillCategory } from '../types/analysis';
 
-const skillKeywords: Record<SkillCategory, string[]> = {
+const skillKeywords: Record<Exclude<SkillCategory, 'other'>, string[]> = {
   coreCS: ['DSA', 'OOP', 'DBMS', 'OS', 'Networks', 'System Design', 'Algorithms', 'Data Structures'],
   languages: ['Java', 'Python', 'JavaScript', 'TypeScript', 'C', 'C++', 'C#', 'Go', 'Rust', 'PHP', 'Ruby', 'Swift', 'Kotlin'],
   web: ['React', 'Next.js', 'Node.js', 'Express', 'REST', 'GraphQL', 'HTML', 'CSS', 'Angular', 'Vue', 'Django', 'Flask', 'Spring Boot'],
@@ -8,6 +8,9 @@ const skillKeywords: Record<SkillCategory, string[]> = {
   cloudDevOps: ['AWS', 'Azure', 'GCP', 'Docker', 'Kubernetes', 'CI/CD', 'Linux', 'Jenkins', 'GitHub Actions', 'Terraform', 'Ansible', 'Nginx'],
   testing: ['Selenium', 'Cypress', 'Playwright', 'JUnit', 'PyTest', 'Jest', 'Mocha', 'Cucumber', 'Postman', 'JMeter'],
 };
+
+// Default skills when no skills are detected
+const defaultSkills = ['Communication', 'Problem solving', 'Basic coding', 'Projects'];
 
 export function extractSkills(jdText: string): ExtractedSkills {
   const text = jdText.toLowerCase();
@@ -18,9 +21,10 @@ export function extractSkills(jdText: string): ExtractedSkills {
     data: [],
     cloudDevOps: [],
     testing: [],
+    other: [],
   };
 
-  (Object.keys(skillKeywords) as SkillCategory[]).forEach((category) => {
+  (Object.keys(skillKeywords) as Exclude<SkillCategory, 'other'>[]).forEach((category) => {
     skillKeywords[category].forEach((skill) => {
       // Match whole words only
       const regex = new RegExp(`\\b${skill.toLowerCase().replace(/[.+]/g, '\\$&')}\\b`);
@@ -32,6 +36,11 @@ export function extractSkills(jdText: string): ExtractedSkills {
     });
   });
 
+  // If no skills detected, populate 'other' with default skills
+  if (!hasAnySkills(extracted)) {
+    extracted.other = [...defaultSkills];
+  }
+
   return extracted;
 }
 
@@ -42,7 +51,9 @@ export function getDetectedCategories(skills: ExtractedSkills): SkillCategory[] 
 }
 
 export function hasAnySkills(skills: ExtractedSkills): boolean {
-  return getDetectedCategories(skills).length > 0;
+  return (Object.keys(skills) as SkillCategory[]).some(
+    (category) => skills[category].length > 0
+  );
 }
 
 export function getSkillCount(skills: ExtractedSkills): number {

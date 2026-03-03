@@ -20,7 +20,7 @@ export function generateRoundMapping(
     return [
       {
         round: 1,
-        title: 'Online Assessment',
+        roundTitle: 'Online Assessment',
         description: 'Aptitude + DSA fundamentals',
         whyItMatters: 'Enterprise companies use standardized tests to filter candidates efficiently. Strong performance here demonstrates your foundational knowledge and problem-solving speed.',
         focusAreas: [
@@ -32,7 +32,7 @@ export function generateRoundMapping(
       },
       {
         round: 2,
-        title: 'Technical Interview I',
+        roundTitle: 'Technical Interview I',
         description: 'DSA + Core CS deep dive',
         whyItMatters: 'This round validates your depth of understanding in computer science fundamentals. Interviewers assess your ability to explain concepts clearly and solve problems methodically.',
         focusAreas: [
@@ -44,7 +44,7 @@ export function generateRoundMapping(
       },
       {
         round: 3,
-        title: 'Technical Interview II',
+        roundTitle: 'Technical Interview II',
         description: 'Projects + Tech stack',
         whyItMatters: 'Enterprise teams need developers who can contribute to existing codebases. This round evaluates your practical experience and ability to work with real-world systems.',
         focusAreas: [
@@ -56,7 +56,7 @@ export function generateRoundMapping(
       },
       {
         round: 4,
-        title: 'Managerial / HR',
+        roundTitle: 'Managerial / HR',
         description: 'Behavioral + Culture fit',
         whyItMatters: 'Enterprise success depends on collaboration and alignment with company values. This round ensures you can work effectively in large teams and navigate organizational structures.',
         focusAreas: [
@@ -74,7 +74,7 @@ export function generateRoundMapping(
     return [
       {
         round: 1,
-        title: 'Technical Screening',
+        roundTitle: 'Technical Screening',
         description: 'Coding + Problem solving',
         whyItMatters: 'Mid-size companies need versatile developers who can code efficiently while understanding business context. This round balances theory with practical application.',
         focusAreas: [
@@ -86,7 +86,7 @@ export function generateRoundMapping(
       },
       {
         round: 2,
-        title: 'Technical Deep Dive',
+        roundTitle: 'Technical Deep Dive',
         description: 'Stack expertise + Design',
         whyItMatters: 'Mid-size teams often have specialized roles. This round assesses your expertise in relevant technologies and your ability to design scalable solutions.',
         focusAreas: [
@@ -98,7 +98,7 @@ export function generateRoundMapping(
       },
       {
         round: 3,
-        title: 'Culture & Team Fit',
+        roundTitle: 'Culture & Team Fit',
         description: 'Behavioral + Practical scenarios',
         whyItMatters: 'In mid-size companies, every team member has significant impact. This round evaluates your collaboration skills and how you handle real work scenarios.',
         focusAreas: [
@@ -115,7 +115,7 @@ export function generateRoundMapping(
   return [
     {
       round: 1,
-      title: 'Practical Coding',
+      roundTitle: 'Practical Coding',
       description: 'Real-world problem solving',
       whyItMatters: 'Startups need developers who can ship code quickly. This round tests your ability to solve practical problems with clean, working solutions under time constraints.',
       focusAreas: [
@@ -127,7 +127,7 @@ export function generateRoundMapping(
     },
     {
       round: 2,
-      title: 'System & Architecture',
+      roundTitle: 'System & Architecture',
       description: 'Design discussion + Stack depth',
       whyItMatters: 'Startups often pivot and scale rapidly. This round assesses your ability to make architectural decisions and your depth of knowledge in your primary technology stack.',
       focusAreas: [
@@ -139,7 +139,7 @@ export function generateRoundMapping(
     },
     {
       round: 3,
-      title: 'Culture Fit & Impact',
+      roundTitle: 'Culture Fit & Impact',
       description: 'Startup mindset + Ownership',
       whyItMatters: 'Startup success requires ownership mentality and adaptability. This round evaluates your willingness to wear multiple hats and drive impact in ambiguous situations.',
       focusAreas: [

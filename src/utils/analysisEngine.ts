@@ -1,16 +1,16 @@
-import type { ExtractedSkills, RoundChecklist, DayPlan } from '../types/analysis';
+import type { ExtractedSkills, ChecklistItem, PlanItem } from '../types/analysis';
 import { getDetectedCategories } from './skillExtractor';
 
-export function generateChecklist(skills: ExtractedSkills): RoundChecklist[] {
+export function generateChecklist(skills: ExtractedSkills): ChecklistItem[] {
   const hasWeb = skills.web.length > 0;
   const hasData = skills.data.length > 0;
   const hasCloud = skills.cloudDevOps.length > 0;
   const hasTesting = skills.testing.length > 0;
   const hasCoreCS = skills.coreCS.length > 0;
 
-  const round1: RoundChecklist = {
+  const round1: ChecklistItem = {
     round: 1,
-    title: 'Aptitude / Basics',
+    roundTitle: 'Aptitude / Basics',
     items: [
       'Practice quantitative aptitude problems (speed, distance, time, percentages)',
       'Solve logical reasoning puzzles (patterns, series, coding-decoding)',
@@ -33,9 +33,9 @@ export function generateChecklist(skills: ExtractedSkills): RoundChecklist[] {
     round2Items.push('Review DBMS basics (normalization, indexing, transactions)');
   }
 
-  const round2: RoundChecklist = {
+  const round2: ChecklistItem = {
     round: 2,
-    title: 'DSA + Core CS',
+    roundTitle: 'DSA + Core CS',
     items: round2Items.slice(0, 8),
   };
 
@@ -65,15 +65,15 @@ export function generateChecklist(skills: ExtractedSkills): RoundChecklist[] {
     round3Items.push(`Review ${skills.testing.slice(0, 2).join(', ')} testing approaches`);
   }
 
-  const round3: RoundChecklist = {
+  const round3: ChecklistItem = {
     round: 3,
-    title: 'Tech Interview (Projects + Stack)',
+    roundTitle: 'Tech Interview (Projects + Stack)',
     items: round3Items.slice(0, 8),
   };
 
-  const round4: RoundChecklist = {
+  const round4: ChecklistItem = {
     round: 4,
-    title: 'Managerial / HR',
+    roundTitle: 'Managerial / HR',
     items: [
       'Prepare STAR format answers for behavioral questions',
       'Research company background, products, and culture',
@@ -89,17 +89,17 @@ export function generateChecklist(skills: ExtractedSkills): RoundChecklist[] {
   return [round1, round2, round3, round4];
 }
 
-export function generate7DayPlan(skills: ExtractedSkills): DayPlan[] {
+export function generate7DayPlan(skills: ExtractedSkills): PlanItem[] {
   const hasWeb = skills.web.length > 0;
   const hasData = skills.data.length > 0;
   const hasCloud = skills.cloudDevOps.length > 0;
   const hasLanguages = skills.languages.length > 0;
   const hasCoreCS = skills.coreCS.length > 0;
 
-  const plan: DayPlan[] = [
+  const plan: PlanItem[] = [
     {
       day: 1,
-      title: 'Basics + Core CS Fundamentals',
+      focus: 'Basics + Core CS Fundamentals',
       tasks: [
         'Review aptitude formulas and shortcuts (2 hours)',
         hasCoreCS ? 'Study OOP principles with examples (2 hours)' : 'Learn basic OOP concepts (2 hours)',
@@ -109,7 +109,7 @@ export function generate7DayPlan(skills: ExtractedSkills): DayPlan[] {
     },
     {
       day: 2,
-      title: 'Data Structures & Algorithms',
+      focus: 'Data Structures & Algorithms',
       tasks: [
         'Revise arrays, linked lists, stacks, queues (2 hours)',
         'Solve 5 LeetCode easy problems (2 hours)',
@@ -119,7 +119,7 @@ export function generate7DayPlan(skills: ExtractedSkills): DayPlan[] {
     },
     {
       day: 3,
-      title: 'Advanced DSA + Coding Practice',
+      focus: 'Advanced DSA + Coding Practice',
       tasks: [
         'Practice tree and graph problems (2 hours)',
         'Solve 3 LeetCode medium problems (2 hours)',
@@ -129,7 +129,7 @@ export function generate7DayPlan(skills: ExtractedSkills): DayPlan[] {
     },
     {
       day: 4,
-      title: 'More Coding + System Understanding',
+      focus: 'More Coding + System Understanding',
       tasks: [
         'Solve 5 mixed difficulty problems (3 hours)',
         hasData ? `Practice ${skills.data[0]} queries and optimization (2 hours)` : 'Learn basic SQL queries (2 hours)',
@@ -138,7 +138,7 @@ export function generate7DayPlan(skills: ExtractedSkills): DayPlan[] {
     },
     {
       day: 5,
-      title: 'Projects + Resume Alignment',
+      focus: 'Projects + Resume Alignment',
       tasks: [
         'Document your top 2 projects - architecture, challenges, impact (2 hours)',
         'Align resume with JD keywords (1 hour)',
@@ -148,7 +148,7 @@ export function generate7DayPlan(skills: ExtractedSkills): DayPlan[] {
     },
     {
       day: 6,
-      title: 'Mock Interview Questions',
+      focus: 'Mock Interview Questions',
       tasks: [
         'Practice 10 technical questions out loud (2 hours)',
         hasCloud ? `Study ${skills.cloudDevOps[0]} interview questions (1 hour)` : 'Learn cloud basics (1 hour)',
@@ -158,7 +158,7 @@ export function generate7DayPlan(skills: ExtractedSkills): DayPlan[] {
     },
     {
       day: 7,
-      title: 'Revision + Weak Areas',
+      focus: 'Revision + Weak Areas',
       tasks: [
         'Review all mistakes from past 6 days (2 hours)',
         'Focus on weakest topics identified (2 hours)',

@@ -170,7 +170,7 @@ export const DashboardHome: React.FC = () => {
                       </span>
                       <div className="flex items-center gap-1 px-2 py-1 bg-primary-100 rounded text-primary text-sm font-medium">
                         <Target size={14} />
-                        {analysis.readinessScore}
+                        {analysis.finalScore}
                       </div>
                     </div>
                   </div>
